@@ -1,0 +1,29 @@
+{
+  "name": "load-testing",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "clean": "rimraf target",
+    "format": "prettier --write '**/*.ts'",
+    "setup": "gatling install",
+    "build": "gatling build",
+    "start": "npm run start:frontpage && npm run start:courses",
+    "start:frontpage": "gatling run --simulation frontpageSimulation",
+    "start:courses": "gatling run --simulation coursesSimulation",
+    "recorder": "gatling recorder"
+  },
+  "type": "module",
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@gatling.io/core": "^3.14.306",
+    "@gatling.io/http": "^3.14.306"
+  },
+  "devDependencies": {
+    "@gatling.io/cli": "^3.14.306",
+    "prettier": "^3.6.2",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.9.2"
+  }
+}
